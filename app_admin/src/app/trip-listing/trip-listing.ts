@@ -8,6 +8,8 @@ import { TripData } from '../services/trip-data';
 
 import { Router } from '@angular/router';
 
+import { Authentication } from '../services/authentication';
+
 @Component({
   imports: [CommonModule, TripCard],
   selector: 'app-trip-listing',
@@ -22,8 +24,17 @@ export class TripListing implements OnInit {
   trips = signal<Trip[]>([]);
   message: string = '';
 
-  constructor(private tripDataService: TripData, private router: Router) {
+  constructor(
+    private tripDataService: TripData,
+    private router: Router,
+    private authenticationService: Authentication
+    ) {
     console.log('trip-listing constructor');
+  }
+
+  public isLoggedIn()
+  {
+    return this.authenticationService.isLoggedIn();
   }
 
   public addTrip(): void {
